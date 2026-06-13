@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
-import { verifyToken, getTokenFromRequest } from './lib/jwt';
+import { getTokenFromRequest } from './lib/jwt';
+import { verifyToken } from './lib/jwt-edge';
 
 const publicPaths = [
   '/api/auth/login',
@@ -37,7 +38,7 @@ function addCorsHeaders(response: NextResponse, origin: string | null): NextResp
   return response;
 }
 
-export function middleware(request: NextRequest) {
+export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const origin = request.headers.get('origin');
 
@@ -54,7 +55,7 @@ export function middleware(request: NextRequest) {
         const redirectResponse = NextResponse.redirect(new URL('/auth/login', request.url));
         return pathname.startsWith('/api/') ? addCorsHeaders(redirectResponse, origin) : redirectResponse;
       }
-      const user = verifyToken(token);
+      const user = await verifyToken(token);
       if (!user) {
         const redirectResponse = NextResponse.redirect(new URL('/auth/login', request.url));
         return pathname.startsWith('/api/') ? addCorsHeaders(redirectResponse, origin) : redirectResponse;
