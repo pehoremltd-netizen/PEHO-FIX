@@ -1,0 +1,44 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: pehofix-db
+    environment:
+      POSTGRES_DB: pehofix
+      POSTGRES_USER: pehofix
+      POSTGRES_PASSWORD: pehofix
+    ports:
+      - "5432:5432"
+    volumes:
+      - pehofix-pgdata:/var/lib/postgresql/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pehofix -d pehofix"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  pehofix:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: pehofix
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - DATABASE_URL=postgresql://pehofix:pehofix@postgres:5432/pehofix?schema=public
+      - JWT_SECRET=pehofix-super-secret-key-change-in-production
+      - NEXT_PUBLIC_APP_URL=http://localhost:3000
+      - UPLOAD_DIR=public/uploads
+    volumes:
+      - pehofix-uploads:/app/public/uploads
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  pehofix-pgdata:
+  pehofix-uploads:

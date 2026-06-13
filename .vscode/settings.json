@@ -1,0 +1,21 @@
+{
+  "editor.tabSize": 2,
+  "editor.insertSpaces": true,
+  "editor.formatOnSave": true,
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "explicit"
+  },
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true,
+  "explorer.compactFolders": false,
+  "typescript.preferences.importModuleSpecifier": "non-relative",
+  "typescript.tsdk": "node_modules\\typescript\\lib",
+  "tailwindCSS.experimental.classRegex": [
+    ["class:\\s*\"([^\"]*)\""],
+    ["className:\\s*\"([^\"]*)\""]
+  ],
+  "prisma.fileWatcher": true,
+  "[prisma]": {
+    "editor.formatOnSave": true
+  }
+}

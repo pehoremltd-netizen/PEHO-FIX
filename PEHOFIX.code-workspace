@@ -1,0 +1,73 @@
+{
+  "folders": [
+    {
+      "name": "Frontend",
+      "path": "src"
+    },
+    {
+      "name": "Backend API",
+      "path": "src/app/api"
+    },
+    {
+      "name": "Backend Services",
+      "path": "src/lib"
+    },
+    {
+      "name": "Shared",
+      "path": "src/shared"
+    },
+    {
+      "name": "Database",
+      "path": "prisma"
+    },
+    {
+      "name": "Documentation",
+      "path": "docs"
+    },
+    {
+      "name": "Scripts",
+      "path": "scripts"
+    },
+    {
+      "name": "Tests",
+      "path": "tests"
+    },
+    {
+      "name": "Docker Infrastructure",
+      "path": "."
+    },
+    {
+      "name": "Configuration",
+      "path": ".",
+      "settings": {
+        "files.exclude": {
+          "src": true,
+          "prisma": true,
+          "public": true,
+          "docs": true,
+          "scripts": true,
+          "tests": true,
+          "config": true,
+          ".vscode": true,
+          "node_modules": true,
+          ".next": true,
+          "tmp": true,
+          "package-lock.json": true,
+          "tsconfig.tsbuildinfo": true,
+          "next-env.d.ts": true
+        }
+      }
+    }
+  ],
+  "settings": {
+    "files.exclude": {
+      "node_modules": true,
+      ".next": true,
+      "tmp": true
+    },
+    "explorer.compactFolders": false,
+    "docker.commands.build": "docker compose build",
+    "docker.commands.run": "docker compose up -d",
+    "docker.commands.composeDown": "docker compose down"
+  }
+}

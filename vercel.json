@@ -1,0 +1,10 @@
+{
+  "buildCommand": "prisma generate && next build",
+  "installCommand": "npm ci",
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "http://YOUR_DOCKER_SERVER_IP:3000/api/$1"
+    }
+  ]
+}

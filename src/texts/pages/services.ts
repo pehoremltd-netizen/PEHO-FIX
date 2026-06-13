@@ -1,0 +1,30 @@
+export const services = {
+  title: 'Facility Services',
+  subtitle: 'Professional maintenance and repair services',
+  categories: {
+    plumbing: 'Plumbing',
+    electrical: 'Electrical',
+    hvac: 'HVAC',
+    cleaning: 'Cleaning',
+    painting: 'Painting',
+    carpentry: 'Carpentry',
+    landscaping: 'Landscaping',
+    general: 'General Maintenance',
+  },
+  request: {
+    title: 'Request Service',
+    category: 'Service Category',
+    description: 'Describe your issue',
+    location: 'Service Location',
+    priority: 'Priority Level',
+    submit: 'Submit Request',
+    success: 'Your service request has been submitted',
+  },
+  status: {
+    pending: 'Pending',
+    assigned: 'Assigned',
+    inProgress: 'In Progress',
+    completed: 'Completed',
+    cancelled: 'Cancelled',
+  },
+} as const;

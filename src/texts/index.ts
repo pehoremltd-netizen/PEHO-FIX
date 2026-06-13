@@ -1,0 +1,9 @@
+export { home } from './pages/home';
+export { auth } from './pages/auth';
+export { properties } from './pages/properties';
+export { services } from './pages/services';
+export { dashboard } from './pages/dashboard';
+export { header } from './components/header';
+export { footer } from './components/footer';
+export { chatbot } from './components/chatbot';
+export { forms } from './components/forms';

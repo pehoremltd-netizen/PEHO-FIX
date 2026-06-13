@@ -1,0 +1,145 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String
+  firstName String
+  lastName  String
+  phone     String?
+  role      String   @default("CLIENT") // CLIENT, ADMIN, TECHNICIAN
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  technician        Technician?
+  serviceRequests   ServiceRequest[]
+  propertyEnquiries PropertyEnquiry[]
+  savedProperties   SavedProperty[]
+  chatMessages      ChatMessage[]
+}
+
+model Technician {
+  id             String   @id @default(uuid())
+  userId         String?  @unique
+  user           User?    @relation(fields: [userId], references: [id])
+  skill          String   // plumbing, electrical, hvac, cleaning, etc.
+  location       String   // city/area
+  experience     String   // BEGINNER, INTERMEDIATE, EXPERT
+  phone          String
+  gender         String   // MALE, FEMALE
+  avatarStyle    String?  // generated avatar identifier
+  status         String   @default("PENDING") // PENDING, ACTIVE, SUSPENDED
+  totalJobs      Int      @default(0)
+  completedJobs  Int      @default(0)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  assignments ServiceAssignment[]
+}
+
+model Property {
+  id          String   @id @default(uuid())
+  title       String
+  type        String   // HOUSE, LAND, COMMERCIAL
+  price       Float
+  location    String
+  city        String
+  state       String
+  description String
+  images      String   // JSON array of image paths
+  bedrooms    Int?
+  bathrooms   Int?
+  area        Float?
+  status      String   @default("AVAILABLE") // AVAILABLE, SOLD, PENDING
+  featured    Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  enquiries PropertyEnquiry[]
+  savedBy   SavedProperty[]
+}
+
+model ServiceRequest {
+  id          String   @id @default(uuid())
+  clientId    String
+  client      User     @relation(fields: [clientId], references: [id])
+  category    String   // plumbing, electrical, hvac, cleaning, etc.
+  description String
+  location    String
+  status      String   @default("PENDING") // PENDING, ASSIGNED, IN_PROGRESS, COMPLETED, CANCELLED
+  priority    String   @default("NORMAL") // LOW, NORMAL, HIGH, URGENT
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  assignments  ServiceAssignment[]
+  statusUpdates ServiceStatusUpdate[]
+}
+
+model ServiceAssignment {
+  id             String   @id @default(uuid())
+  requestId      String
+  request        ServiceRequest @relation(fields: [requestId], references: [id])
+  technicianId   String
+  technician     Technician     @relation(fields: [technicianId], references: [id])
+  assignedAt     DateTime       @default(now())
+  completedAt    DateTime?
+  notes          String?
+}
+
+model ServiceStatusUpdate {
+  id        String   @id @default(uuid())
+  requestId String
+  request   ServiceRequest @relation(fields: [requestId], references: [id])
+  status    String
+  note      String?
+  createdAt DateTime @default(now())
+}
+
+model PropertyEnquiry {
+  id         String   @id @default(uuid())
+  clientId   String
+  client     User     @relation(fields: [clientId], references: [id])
+  propertyId String
+  property   Property @relation(fields: [propertyId], references: [id])
+  message    String
+  status     String   @default("PENDING") // PENDING, CONTACTED, CLOSED
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model SavedProperty {
+  id         String   @id @default(uuid())
+  clientId   String
+  client     User     @relation(fields: [clientId], references: [id])
+  propertyId String
+  property   Property @relation(fields: [propertyId], references: [id])
+  createdAt  DateTime @default(now())
+
+  @@unique([clientId, propertyId])
+}
+
+model ChatMessage {
+  id        String   @id @default(uuid())
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id])
+  sessionId String
+  role      String   // USER, ASSISTANT
+  content   String
+  createdAt DateTime @default(now())
+}
+
+model ContactEnquiry {
+  id        String   @id @default(uuid())
+  name      String
+  email     String
+  phone     String?
+  message   String
+  createdAt DateTime @default(now())
+}
