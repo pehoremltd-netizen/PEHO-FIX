@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
-import { verifyToken, getTokenFromRequest } from './jwt';
+import { verifyToken } from './jwt-node';
+import { getTokenFromRequest } from './jwt';
 import type { JwtPayload, UserRole } from '@/shared/types';
 
 export function getUserFromRequest(request: Request): JwtPayload | null {

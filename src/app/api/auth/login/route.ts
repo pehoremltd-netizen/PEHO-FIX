@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import bcrypt from 'bcryptjs';
 import prisma from '@/lib/prisma';
-import { signToken } from '@/lib/jwt';
+import { signToken } from '@/lib/jwt-node';
 import { setAuthCookie } from '@/lib/auth';
 
 export async function POST(request: Request) {
